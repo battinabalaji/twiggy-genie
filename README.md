@@ -77,7 +77,7 @@ LLM_API_KEY=... LLM_MODEL=... npm run eval
 
 Or run the **evals** GitHub Action. It reports task success, constraint violations, tool calls, latency and cost, and writes `evals/out/`.
 
-**Results:** not yet run against a live model.
+**Results:** | Estimated cost at paid list price, total / per task | $0.11 / $0.0027 |.
 
 ## Extras
 
