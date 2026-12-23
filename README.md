@@ -67,6 +67,7 @@ Bearer token or session cookie.
 | Average tool calls | 3.3 |
 | Latency per task, median / p95 | 2.4s / 4.0s |
 | Tokens per task, in / out | 8217 / 105 |
+| Estimated cost at paid list price, total / per task | $0.11 / $0.0027 |
 
 Failures: #5 (10 paneer biryanis, no preview), #15 and #29 (chicken biryani for two, no preview), #34 (dessert under 150, neither previewed nor asked).
 In all four failures the requested item is not available in the user's city (for #34, nothing matches the price and diet limits). Genie said so and added nothing to the cart, but the scorer expected a preview or a question.
@@ -77,7 +78,6 @@ LLM_API_KEY=... LLM_MODEL=... npm run eval
 
 Or run the **evals** GitHub Action. It reports task success, constraint violations, tool calls, latency and cost, and writes `evals/out/`.
 
-**Results:** | Estimated cost at paid list price, total / per task | $0.11 / $0.0027 |.
 
 ## Extras
 
@@ -93,3 +93,23 @@ Streaming replies with a tool-call trace, "my usual" from past orders, live orde
 - Travel time is straight-line distance at 20 km/h.
 - `POST /api/eval/token` is open by design (the brief requires it); it is only rate-limited.
 - Allergen safety depends on the dataset's `allergens` field being complete.
+## Test logins
+Password for both: `DemoGenie2026`
+- `demo-veg@example.com` (veg, peanut allergy, Bengaluru)
+- `demo-nonveg@example.com` (nonveg, Mumbai)
+
+Copy `.env.example` for the list of settings. `npm run dev` does not load `.env` files, so set them in your shell.
+
+## Feature status
+| Feature | Status |
+|---|---|
+| Sign-up, commerce API, order lifecycle | Built |
+| MCP server, 8 tools | Checked in MCP Inspector |
+| Genie chat, cart preview, confirmation | Checked on the live app |
+| Streaming, past orders, live tracking, voice, Hinglish | Built, not all checked by hand |
+| Group orders, time or weather suggestions | Not built |
+
+## AI usage log
+| Date | AI (Claude) | Me |
+|---|---|---|
+| 23 Dec | Wrote the code, tests, evals and docs; fixed the reply language and double confirmation prompt | Set up GitHub, Neon, Render and the API key; deployed; ran evals; tested the live app and MCP |
