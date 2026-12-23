@@ -35,9 +35,18 @@ The prompt draws the line: ask one question when there is nothing to search with
 - Constraints typed in chat ("no peanuts", "under ₹300") are parsed in code and forced into the model's tool arguments. They can only tighten.
 - Restaurant descriptions are filtered for instructions and left out of search results. No tool can change an address or skip confirmation, so an injection that gets through has little to act on.
 
+## Data model
+- `restaurants` → `dishes`: the seeded catalogue.
+- `users` → `tokens`: profile, and hashed login or MCP tokens.
+- `users` → `carts` → `cart_items`: one cart per user, from one restaurant.
+- `confirmations`: cart hash, total, expiry and used time.
+- `orders`: a copy of the items, total, address and status.
+- `genie_sessions`: chat history and any pending preview.
+
 ## Trade-offs
 
 - The constraint parser is pattern-based. It covers common English and some Hinglish; anything it misses still hits the profile rules, but a new allergen stated only in unusual words relies on the model.
 - The injection filter is a blocklist. It is a second layer, not the protection.
 - Order status is computed from elapsed time, so it survives restarts; the tick only persists it.
 - MCP is stateless: a new server per request, bound to that token's user.
+
