@@ -58,6 +58,17 @@ Bearer token or session cookie.
 `POST /api/signup`, `POST /api/login`, `GET|PUT /api/me`, `GET /api/restaurants?cuisine=&veg_only=&max_price=&min_rating=&max_eta_minutes=&query=`, `GET /api/restaurants/:id/menu`, `GET|DELETE /api/cart`, `POST /api/cart/items`, `POST /api/orders/preview`, `POST /api/orders`, `GET /api/orders`, `GET /api/orders/:id`, `GET /api/orders/:id/events` (SSE), `POST /api/orders/:id/cancel`.
 
 ## Evals
+**Latest run (23 Dec 2026, `gemini-3.5-flash-lite`, 40 intents)**
+
+| Metric | Value |
+|---|---|
+| Task success | 36/40 (90%) |
+| Constraint violations | 0 |
+| Average tool calls | 3.3 |
+| Latency per task, median / p95 | 2.4s / 4.0s |
+| Tokens per task, in / out | 8217 / 105 |
+
+Failures: #5 (10 paneer biryanis, no preview), #15 and #29 (chicken biryani for two, no preview), #34 (dessert under 150, neither previewed nor asked).
 
 ```bash
 LLM_API_KEY=... LLM_MODEL=... npm run eval
