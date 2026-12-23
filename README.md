@@ -2,7 +2,7 @@
 
 Order food from any AI assistant over MCP, or from Genie, Twiggy's own chat. Both use the same MCP tools, and the safety rules live in the backend code, not in a prompt.
 
-**Live app:** _added after deployment_ · **MCP endpoint:** `<live-url>/mcp`
+**Live app:** https://twiggy-genie-v2w5.onrender.com · **MCP endpoint:** `https://twiggy-genie-v2w5.onrender.com/mcp`
 
 ## Run locally
 
@@ -73,7 +73,7 @@ Streaming replies with a tool-call trace, "my usual" from past orders, live orde
 
 ## Deploy
 
-`render.yaml` is a Render blueprint; use any Postgres (for example Neon) for `DATABASE_URL`. Set the repository variable `APP_URL` so the `keepalive` workflow stops the free instance sleeping.
+`render.yaml` is a Render blueprint; use any Postgres (for example Neon) for `DATABASE_URL`. The `keepalive` workflow pings the live app so the free instance does not sleep.
 
 ## Known limits
 
