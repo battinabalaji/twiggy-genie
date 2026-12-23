@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Twiggy <span>Genie</span></h1>
+  <nav id="nav" hidden>
+    <button id="profileBtn" class="ghost">Profile</button>
+    <button id="mcpBtn" class="ghost">MCP token</button>
+    <button id="resetBtn" class="ghost">New chat</button>
+    <button id="logoutBtn" class="ghost">Log out</button>
+  </nav>
+</header>
+
+<section id="auth" class="card narrow" hidden>
+  <h2 id="authTitle">Log in</h2>
+  <form id="authForm">
+    <label>Email <input name="email" type="email" required autocomplete="email"></label>
+    <label>Password <input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+    <div id="signupFields" hidden></div>
+    <button>Continue</button>
+    <p class="error" id="authError" role="alert"></p>
+  </form>
+  <button id="toggleAuth" class="link">New here? Create an account</button>
+</section>
+
+<main id="app" hidden>
+  <section class="card chat">
+    <div id="log" aria-live="polite"></div>
+    <div id="suggest"></div>
+    <form id="chatForm">
+      <button type="button" id="mic" class="ghost" title="Speak your order">Mic</button>
+      <input id="msg" placeholder="Something spicy under ₹300 in 30 minutes, no peanuts" autocomplete="off" maxlength="1000" aria-label="Message">
+      <button id="send">Send</button>
+    </form>
+    <label class="speak"><input type="checkbox" id="speak"> Read replies aloud</label>
+  </section>
+  <aside>
+    <section class="card"><h2>Cart</h2><div id="cart"></div></section>
+    <section class="card"><h2>Orders</h2><div id="orders"></div></section>
+  </aside>
+</main>
+
+<dialog id="dialog"><div id="dialogBody"></div><form method="dialog"><button class="ghost">Close</button></form></dialog>
+<template id="profileTpl">
+  <label>Diet <select name="diet"></select></label>
+  <fieldset><legend>Allergens</legend><div class="allergens"></div></fieldset>
+  <label>City <select name="city"></select></label>
+  <label>Delivery address <input name="address" maxlength="200" placeholder="Defaults to city centre"></label>
+  <label>Default budget (₹) <input name="budget" type="number" min="1"></label>
+</template>
+<script src="app.js" type="module"></script>
+</body>
+</html>

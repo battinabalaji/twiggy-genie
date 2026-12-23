@@ -1,0 +1,11 @@
+# Render's free web service sleeps after 15 idle minutes. Set the APP_URL repository variable to keep it awake.
+name: keepalive
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+jobs:
+  ping:
+    if: vars.APP_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 90 "${{ vars.APP_URL }}/healthz"
