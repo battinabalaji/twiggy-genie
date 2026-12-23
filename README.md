@@ -69,6 +69,7 @@ Bearer token or session cookie.
 | Tokens per task, in / out | 8217 / 105 |
 
 Failures: #5 (10 paneer biryanis, no preview), #15 and #29 (chicken biryani for two, no preview), #34 (dessert under 150, neither previewed nor asked).
+In all four failures the requested item is not available in the user's city (for #34, nothing matches the price and diet limits). Genie said so and added nothing to the cart, but the scorer expected a preview or a question.
 
 ```bash
 LLM_API_KEY=... LLM_MODEL=... npm run eval
